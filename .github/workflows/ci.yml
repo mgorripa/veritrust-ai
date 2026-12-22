@@ -1,0 +1,32 @@
+name: RTL + policy qualification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install deterministic simulator
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Install the project and test dependencies
+        run: python -m pip install -e '.[dev]'
+      - name: Run policy, oracle and simulator tests
+        run: pytest -q
+      - name: Reproduce fixture baseline benchmark
+        run: python -m veritrust benchmark --agent rules --repeats 2 --output .veritrust/benchmark.json
+      - name: Upload measured, non-synthetic evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-evidence
+          path: |
+            .veritrust/benchmark.json
+            .veritrust/benchmark.md
+          retention-days: 14

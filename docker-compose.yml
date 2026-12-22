@@ -1,0 +1,14 @@
+services:
+  veritrust:
+    build: .
+    volumes:
+      - ./.veritrust:/app/.veritrust
+    command: ["benchmark", "--agent", "rules", "--output", ".veritrust/benchmark.json"]
+    security_opt:
+      - no-new-privileges:true
+    network_mode: "none"
+    mem_limit: 1g
+    pids_limit: 100
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m

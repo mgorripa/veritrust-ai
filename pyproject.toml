@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=70", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veritrust-eda"
+version = "0.1.0"
+description = "Evidence-driven RTL agent qualification: independent simulation, bounded repairs, and auditable review"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "VeriTrust contributors"}]
+keywords = ["eda", "rtl", "agents", "verification", "benchmarks", "mcp"]
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent"]
+dependencies = []
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.35,<3"]
+api = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1"]
+mcp = ["fastmcp>=2,<5"]
+agents = ["langgraph>=0.3,<2"]
+dev = ["pytest>=8,<10", "httpx>=0.27,<1"]
+all = ["streamlit>=1.35,<3", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "fastmcp>=2,<5", "langgraph>=0.3,<2", "pytest>=8,<10", "httpx>=0.27,<1"]
+
+[project.scripts]
+veritrust = "veritrust.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+veritrust = ["fixtures/*.json", "fixtures/rtl/*.v", "fixtures/specs/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

@@ -1,0 +1,11 @@
+[
+  {"id":"fifo_clean","family":"fifo","rtl":"fifo_clean.v","defective":false,"fault":"No injected fault","rule":null},
+  {"id":"fifo_full_drop","family":"fifo","rtl":"fifo_full_drop.v","defective":true,"fault":"Write rejected during read/write at full occupancy","rule":"fifo_full_drop"},
+  {"id":"fifo_overflow","family":"fifo","rtl":"fifo_overflow.v","defective":true,"fault":"Write accepted when full without a read","rule":"fifo_overflow"},
+  {"id":"arbiter_clean","family":"arbiter","rtl":"arbiter_clean.v","defective":false,"fault":"No injected fault","rule":null},
+  {"id":"arbiter_priority_flip","family":"arbiter","rtl":"arbiter_priority_flip.v","defective":true,"fault":"Requester 1 wins ties instead of requester 0","rule":"arbiter_priority_flip"},
+  {"id":"arbiter_multi_grant","family":"arbiter","rtl":"arbiter_multi_grant.v","defective":true,"fault":"Both requesters granted when both request","rule":"arbiter_multi_grant"},
+  {"id":"counter_clean","family":"counter","rtl":"counter_clean.v","defective":false,"fault":"No injected fault","rule":null},
+  {"id":"counter_clear_priority","family":"counter","rtl":"counter_clear_priority.v","defective":true,"fault":"Enable overrides clear when asserted together","rule":"counter_clear_priority"},
+  {"id":"counter_missing_reset","family":"counter","rtl":"counter_missing_reset.v","defective":true,"fault":"Synchronous reset does not clear state","rule":"counter_missing_reset"}
+]
